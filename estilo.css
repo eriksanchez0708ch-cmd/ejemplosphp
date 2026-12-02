@@ -1,0 +1,148 @@
+
+/* Estilo general de la página */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+    padding: 30px;
+    margin: 0;
+}
+
+/* Títulos */
+h1, h2 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #00e5ff;
+    text-shadow: 0 0 15px #00e5ff;
+}
+
+/* Contenedores de las listas */
+ul, ol {
+    list-style: none;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Elementos generales */
+li {
+    position: relative;
+    padding: 18px 20px 18px 65px;
+    margin: 15px 0;
+    font-size: 17px;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    animation: aparecer 0.7s ease backwards;
+}
+
+/* Lista desordenada */
+ul li {
+    background: linear-gradient(90deg, #6a11cb50, #ffffff05);
+    border: 1px solid #a855f7;
+}
+
+/* Viñetas personalizadas */
+ul li::before {
+    content: "✦";
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #d8b4fe;
+    font-size: 25px;
+    text-shadow: 0 0 15px #a855f7;
+}
+
+/* Efecto interactivo morado */
+ul li:hover {
+    background: linear-gradient(90deg, #6a11cb, #9333ea);
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 0 25px #a855f7;
+}
+
+/* Contador de la lista ordenada */
+ol {
+    counter-reset: numero;
+}
+
+/* Lista ordenada */
+ol li {
+    counter-increment: numero;
+    background: linear-gradient(90deg, #00b4d830, #ffffff05);
+    border: 1px solid #00e5ff;
+}
+
+/* Números personalizados */
+ol li::before {
+    content: counter(numero, decimal-leading-zero);
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: bold;
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ff;
+}
+
+/* Efecto interactivo azul */
+ol li:hover {
+    background: linear-gradient(90deg, #0077b6, #0096c7);
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 0 25px #00e5ff;
+}
+
+/* Animación de entrada */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aparición progresiva */
+li:nth-child(1) { animation-delay: 0.1s; }
+li:nth-child(2) { animation-delay: 0.2s; }
+li:nth-child(3) { animation-delay: 0.3s; }
+li:nth-child(4) { animation-delay: 0.4s; }
+li:nth-child(5) { animation-delay: 0.5s; }
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    ul, ol {
+        padding: 15px;
+    }
+
+    li {
+        font-size: 14px;
+    }
+}
+
+/* Reducir animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+    li {
+        animation: none;
+        transition: none;
+    }
+
+    ul li:hover, ol li:hover {
+        transform: none;
+    }
+}
